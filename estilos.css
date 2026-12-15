@@ -1,0 +1,132 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0b1220;
+  color: #d6e2ff;
+  font-size: 14px;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background: #0f1830;
+  border-bottom: 1px solid #22304f;
+}
+
+.marca { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, #2f80ed, #00c2a8);
+  font-weight: 800; color: #fff;
+}
+.marca h1 { font-size: 20px; }
+.marca p { font-size: 12px; color: #8fa3c9; }
+
+.estado-global { display: flex; align-items: center; gap: 12px; }
+.reloj { font-family: Consolas, monospace; font-size: 20px; }
+
+.insignia { padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+.insignia.normal { background: #123d2c; color: #4ade80; }
+.insignia.degradado { background: #4a3510; color: #fbbf24; }
+.insignia.sinatp { background: #4a1020; color: #f87171; }
+
+.controles { display: flex; gap: 8px; align-items: center; }
+.vel { display: flex; gap: 4px; }
+
+.btn {
+  background: #1a2642; color: #d6e2ff;
+  border: 1px solid #2c3d63; border-radius: 8px;
+  padding: 8px 12px; cursor: pointer; font-size: 13px;
+}
+.btn:hover { background: #22345a; }
+.btn.primario { background: #2f80ed; border-color: #2f80ed; color: #fff; }
+.btn.peligro { background: #5c1a2b; border-color: #a3324d; }
+.btn.aviso { background: #4a3510; border-color: #a17a1d; }
+.btn.activo { background: #2f80ed; border-color: #2f80ed; color: #fff; }
+.btn.pequeno { padding: 4px 8px; font-size: 12px; }
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas:
+    "linea cabina"
+    "instructor alarmas"
+    "caja caja";
+  gap: 14px;
+  padding: 14px 20px;
+}
+
+.panel {
+  background: #111a2e;
+  border: 1px solid #22304f;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.linea { grid-area: linea; }
+.cabina { grid-area: cabina; }
+.instructor { grid-area: instructor; }
+.alarmas { grid-area: alarmas; }
+.caja-negra { grid-area: caja; }
+
+.panel-titulo {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px; gap: 8px;
+}
+.panel-titulo h2 { font-size: 15px; }
+.ayuda { font-size: 12px; color: #8fa3c9; }
+
+canvas { display: block; width: 100%; height: auto; }
+#dmi { max-width: 300px; margin: 0 auto; }
+
+.leyenda { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; color: #8fa3c9; flex-wrap: wrap; }
+.leyenda .c { display: inline-block; width: 14px; height: 6px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.c.libre { background: #3b4c72; }
+.c.ocupado { background: #ef4444; }
+.c.roto { background: #e83e8c; }
+.c.autoridad { background: #4ade80; }
+
+.tabla-trenes { margin-top: 10px; display: grid; gap: 6px; }
+.fila-tren {
+  display: grid; grid-template-columns: 70px 1fr 1fr 1fr;
+  gap: 6px; padding: 6px 8px; border-radius: 8px;
+  background: #0d1528; cursor: pointer; font-size: 12px;
+  border-left: 4px solid transparent;
+}
+.fila-tren.sel { outline: 1px solid #2f80ed; }
+
+label { display: block; font-size: 12px; color: #8fa3c9; margin-bottom: 4px; }
+select {
+  width: 100%; padding: 8px; border-radius: 8px;
+  background: #0d1528; color: #d6e2ff; border: 1px solid #2c3d63;
+}
+.desc { margin: 8px 0 12px; font-size: 13px; color: #b8c7e8; line-height: 1.4; }
+.acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.resultado { margin-top: 12px; font-size: 13px; line-height: 1.6; }
+
+.lista-alarmas { list-style: none; display: grid; gap: 6px; max-height: 230px; overflow-y: auto; }
+.lista-alarmas li {
+  padding: 8px 10px; border-radius: 8px; font-size: 13px;
+  background: #2a1320; border-left: 4px solid #ef4444;
+}
+.lista-alarmas li.aviso { background: #2b2210; border-left-color: #fbbf24; }
+.lista-alarmas li.nueva { animation: parpadeo 1s infinite; }
+.lista-alarmas li.vacia { background: #0d1528; border-left-color: #4ade80; color: #8fa3c9; }
+@keyframes parpadeo { 50% { opacity: 0.45; } }
+
+.tabla-scroll { max-height: 240px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1d2a47; }
+th { position: sticky; top: 0; background: #111a2e; color: #8fa3c9; }
+tr.critico td { color: #f87171; }
+tr.aviso td { color: #fbbf24; }
+
+.pie { text-align: center; font-size: 12px; color: #6b7fa8; padding: 10px 0 20px; }
+
+@media (max-width: 1000px) {
+  .rejilla { grid-template-columns: 1fr; grid-template-areas: "linea" "cabina" "instructor" "alarmas" "caja"; }
+}

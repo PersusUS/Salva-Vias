@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salva-Vias · Prototipo del puesto de mando (H2)</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <span class="logo">SV</span>
+      <div>
+        <h1>Salva-Vias</h1>
+        <p>Puesto de mando · Prototipo funcional H2</p>
+      </div>
+    </div>
+    <div class="estado-global">
+      <span id="reloj" class="reloj">T+00:00</span>
+      <span id="modo" class="insignia normal">MODO NORMAL</span>
+    </div>
+    <div class="controles">
+      <button id="btn-play" class="btn primario">▶ Iniciar</button>
+      <button id="btn-reset" class="btn">↺ Reiniciar</button>
+      <div class="vel">
+        <button class="btn vel-btn activo" data-vel="1">x1</button>
+        <button class="btn vel-btn" data-vel="2">x2</button>
+        <button class="btn vel-btn" data-vel="5">x5</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rejilla">
+    <section class="panel linea">
+      <div class="panel-titulo">
+        <h2>Esquema de la línea</h2>
+        <span class="ayuda">Haz clic en un cantón para provocar o reparar una rotura de carril</span>
+      </div>
+      <canvas id="lienzo" width="960" height="460"></canvas>
+      <div class="leyenda">
+        <span><i class="c libre"></i>Libre</span>
+        <span><i class="c ocupado"></i>Ocupado</span>
+        <span><i class="c roto"></i>Rotura de carril</span>
+        <span><i class="c autoridad"></i>Autorización de movimiento</span>
+      </div>
+    </section>
+
+    <section class="panel cabina">
+      <div class="panel-titulo">
+        <h2>Cabina (DMI)</h2>
+        <span id="tren-sel" class="ayuda">Tren seleccionado: T-101</span>
+      </div>
+      <canvas id="dmi" width="300" height="300"></canvas>
+      <div id="tabla-trenes" class="tabla-trenes"></div>
+    </section>
+
+    <section class="panel instructor">
+      <div class="panel-titulo"><h2>Panel del instructor</h2></div>
+      <label for="escenario">Ejercicio</label>
+      <select id="escenario">
+        <option value="normal">1. Circulación normal</option>
+        <option value="rotura">2. Rotura de carril con frenado de emergencia</option>
+        <option value="degradado">3. Paso a modo degradado</option>
+        <option value="sinatp">4. Comparativa sin protección automática</option>
+      </select>
+      <p id="desc-escenario" class="desc"></p>
+      <div class="acciones">
+        <button id="btn-rotura" class="btn peligro">Provocar rotura delante del tren</button>
+        <button id="btn-reparar" class="btn">Reparar todas las vías</button>
+        <button id="btn-degradado" class="btn aviso">Activar modo degradado</button>
+        <button id="btn-atp" class="btn">Desactivar protección ATP</button>
+      </div>
+      <div id="resultado" class="resultado"></div>
+    </section>
+
+    <section class="panel alarmas">
+      <div class="panel-titulo">
+        <h2>Alarmas</h2>
+        <button id="btn-reconocer" class="btn pequeno">Reconocer todas</button>
+      </div>
+      <ul id="lista-alarmas" class="lista-alarmas"></ul>
+    </section>
+
+    <section class="panel caja-negra">
+      <div class="panel-titulo">
+        <h2>Caja negra · registro de eventos</h2>
+        <button id="btn-descargar" class="btn pequeno">Descargar registro (JSON)</button>
+      </div>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Tiempo</th><th>Tren</th><th>Cantón</th><th>Evento</th><th>Detalle</th></tr></thead>
+          <tbody id="registro"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Prototipo con fines de formación. Inspirado en los principios de ERTMS/ETCS; no es un sistema de seguridad certificado.
+  </footer>
+
+  <script src="simulador.js"></script>
+</body>
+</html>

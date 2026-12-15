@@ -1,0 +1,36 @@
+= Prototipo del puesto de mando de Salva-Vias (hito H2)
+
+Prototipo funcional del hito H2 de la planificación (objetivo OO-02): el instructor ejecuta un ejercicio de modo degradado y otro de rotura de carril, comprueba el estado de la línea y las alarmas en el puesto de mando y revisa los eventos registrados.
+
+== Cómo abrirlo
+
+. Descargar o clonar el repositorio.
+. Abrir `prototipo/index.html` con doble clic en cualquier navegador (Chrome, Edge o Firefox).
+
+No necesita instalación ni conexión a internet.
+
+== Qué incluye
+
+* *Línea de formación:* 12 km divididos en 12 cantones de 1 km, con señales, dos estaciones y tres trenes.
+* *Protección automática (ATP):* cada tren recibe una autorización de movimiento hasta el primer cantón ocupado o bloqueado y no puede superar su curva de frenado.
+* *Rotura de carril:* el sistema la detecta, bloquea el cantón, genera una alarma y aplica el frenado de emergencia si el tren no puede pararse con el freno de servicio.
+* *Modo degradado:* ante un fallo de comunicación, el sistema aplica el modo más restrictivo: 40 km/h y autorización de un solo cantón.
+* *Puesto de mando:* esquema de la línea, cabina (DMI) del tren seleccionado, alarmas que el operador debe reconocer y panel del instructor.
+* *Caja negra:* registro de todos los eventos con tiempo, tren y cantón, descargable en JSON.
+
+== Ejercicios
+
+[cols="1,3", options="header"]
+|===
+| Ejercicio | Qué se comprueba
+| 1. Circulación normal | Separación entre trenes por cantones y autorizaciones de movimiento
+| 2. Rotura de carril | Detección, bloqueo del cantón, alarma y frenado de emergencia
+| 3. Modo degradado | Paso al modo más restrictivo y reducción de velocidad supervisada por el ATP
+| 4. Comparativa sin ATP | El mismo caso de rotura sin protección, para comparar el resultado
+|===
+
+== Limitaciones del prototipo
+
+* La simulación es simplificada y no reproduce la normativa ERTMS/ETCS completa.
+* La exportación del registro en CSV (RFC-01) no está incluida; se implementará en T07.
+* Es una herramienta de formación, no un sistema de seguridad certificado.
