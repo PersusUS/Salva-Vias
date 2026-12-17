@@ -4,8 +4,12 @@ Prototipo funcional del hito H2 de la planificación (objetivo OO-02): el instru
 
 == Cómo abrirlo
 
+En línea: https://persusus.github.io/Salva-Vias/[abrir el prototipo en el navegador].
+
+En local:
+
 . Descargar o clonar el repositorio.
-. Abrir `prototipo/index.html` con doble clic en cualquier navegador (Chrome, Edge o Firefox).
+. Abrir `index.html` con doble clic en cualquier navegador (Chrome, Edge o Firefox).
 
 No necesita instalación ni conexión a internet.
 
